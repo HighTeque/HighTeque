@@ -139,6 +139,13 @@
   .flow .box b { display: block; font-weight: 650; }
   .flow .box span { color: var(--text-secondary); font-size: 12.5px; }
   .flow .box.hl { background: var(--wash); border-color: var(--series-1); }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
+  .cols3 .col { display: flex; flex-direction: column; gap: 8px; }
+  .cols3 .head { font-size: 12.5px; color: var(--text-secondary); font-weight: 600; margin-bottom: 2px; }
+  .cols3 .box { border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 13px; background: var(--surface-1); }
+  .cols3 .box b { display: block; font-weight: 650; }
+  .cols3 .box span { color: var(--text-secondary); font-size: 12.5px; }
+  @media (max-width: 720px) { .cols3 { grid-template-columns: 1fr; } }
   .flow .arrow { display: flex; align-items: center; justify-content: center; color: var(--axis); font-size: 20px; }
   @media (max-width: 720px) {
     .flow { grid-template-columns: 1fr; }
@@ -155,7 +162,7 @@
     <div class="tile"><div class="value">16.7%</div><div class="label">of capacity is freed by a 20% gain. Not 20%.</div></div>
     <div class="tile"><div class="value">about 7%</div><div class="label">measured gain at which AI capacity costs the same as hiring it (example)</div></div>
     <div class="tile"><div class="value">9, then 16</div><div class="label">measures: nine in year one, sixteen once the data can carry them</div></div>
-    <div class="tile"><div class="value">9.4 / 10</div><div class="label">average score from seven reviewers after four rounds (start: 6.9)</div></div>
+    <div class="tile"><div class="value">9.3 / 10</div><div class="label">average score from eight reviewers after six rounds (start: 6.9)</div></div>
   </div>
 
   <section class="card">
@@ -204,6 +211,39 @@
   </section>
 
   <section class="card">
+    <figure id="fig-reality">
+      <h2>Reality check: what flies in a real company</h2>
+      <p class="sub">A CEO reviewed the full framework for what can actually be measured and signed. This sorted it into three groups and produced the year-one version.</p>
+      <div class="cols3">
+        <div class="col">
+          <div class="head">Flies within a quarter</div>
+          <div class="box"><b>Lead time and security findings</b><span>Already in the tools</span></div>
+          <div class="box"><b>AI cost and AI use</b><span>Finance and vendor billing have them</span></div>
+          <div class="box"><b>Team pulse</b><span>A short survey, once representatives agree</span></div>
+          <div class="box"><b>Headcount formula and implied gain</b><span>The CFO can rebuild them in a spreadsheet</span></div>
+        </div>
+        <div class="col">
+          <div class="head">Flies with effort</div>
+          <div class="box"><b>Output per engineer</b><span>Needs a quarter of tracker clean-up; first number in quarters 3 to 4</span></div>
+          <div class="box"><b>Change failures and defects</b><span>Need links from change to deploy to incident, and consistent labels</span></div>
+          <div class="box"><b>AI share</b><span>An indication only, with 10 to 25 teams</span></div>
+          <div class="box"><b>No rankings, protected time, hiring reserve</b><span>Easy to write, hard to keep</span></div>
+          <div class="box"><b>Charter with a works council</b><span>Three months, not six weeks</span></div>
+        </div>
+        <div class="col">
+          <div class="head">Will not fly, and what replaces it</div>
+          <div class="box"><b>AI share as the headline</b><span>Replaced by a break-even test</span></div>
+          <div class="box"><b>Holding tools back from half the teams, routinely</b><span>A one-off before a large spend decision</span></div>
+          <div class="box"><b>Sixteen measures from day one</b><span>Nine in year one, sixteen as the target</span></div>
+          <div class="box"><b>Paying teams a share of the gain</b><span>Protect the time they keep today</span></div>
+          <div class="box"><b>Cuts triggered by the numbers</b><span>Decided on the P&amp;L; the numbers are a check</span></div>
+          <div class="box"><b>A value per roadmap item</b><span>A ranked list with rough sizes</span></div>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="card">
     <figure id="fig-breakeven">
       <h2>AI capacity is cheaper than hiring only above about 7% measured gain</h2>
       <p class="sub">Cost of one extra engineer-year of roadmap capacity, by measured gain. Worked example: 100 engineers, 68.5 on change work, 6k all-in AI cost per engineer per year, 120k loaded cost per person, 26k of product and design capacity per unit on both routes.</p>
@@ -245,14 +285,14 @@
 
   <section class="card">
     <figure id="fig-scores">
-      <h2>Review score rose from 6.9 to 9.4 in four rounds</h2>
-      <p class="sub">Average of seven independent reviewers, each scoring the full proposal out of 10 on the same scale every round. No reviewer was down-weighted.</p>
-      <div class="scroll"><svg class="chart" id="sc" viewBox="0 0 760 280" role="img" aria-label="Line chart: average review score by round. Round 1: 6.9. Round 2: 8.3. Round 3: 9.0. Round 4: 9.4. Target 9.1."></svg></div>
-      <table id="sc-table" style="margin-top:14px"><thead><tr><th>Reviewer</th><th class="num">Round 1</th><th class="num">Round 2</th><th class="num">Round 3</th><th class="num">Round 4</th></tr></thead><tbody></tbody></table>
+      <h2>Review score rose from 6.9 to 9.3 over six rounds</h2>
+      <p class="sub">Average of the reviewers in each round, each scoring the full proposal out of 10 on the same scale. Seven specialists reviewed rounds 1 to 4. A CEO then scored the round-4 version 7.0 for realism and joined rounds 5 and 6. No reviewer was down-weighted.</p>
+      <div class="scroll"><svg class="chart" id="sc" viewBox="0 0 760 280" role="img" aria-label="Line chart: average review score by round. Round 1: 6.9. Round 2: 8.3. Round 3: 9.0. Round 4: 9.4. Round 5, with the CEO added: 9.1. Round 6: 9.3. Target 9.1."></svg></div>
+      <table id="sc-table" style="margin-top:14px"><thead><tr><th>Reviewer</th><th class="num">Round 1</th><th class="num">Round 2</th><th class="num">Round 3</th><th class="num">Round 4</th><th class="num">Round 5</th><th class="num">Round 6</th></tr></thead><tbody></tbody></table>
     </figure>
   </section>
 
-  <p class="note">Source: first-principles model and structured review, 30 November 2026. No external benchmarks were used. Full framework: README.md in this folder.</p>
+  <p class="note">The CEO first reviewed the round-4 version separately and scored it 7.0; that score is not in the round-4 average. Source: first-principles model and structured review, 30 November 2026. No external benchmarks were used. Full framework: README.md in this folder.</p>
 </main>
 <div id="tip" role="status" aria-live="polite"></div>
 
@@ -399,19 +439,26 @@
   /* ---------- Chart 3: review scores ---------- */
   (function () {
     var reviewers = [
-      ['Architect', 7.0, 8.5, 9.0, 9.5],
-      ['Product manager', 7.0, 8.5, 9.3, 9.5],
-      ['UX designer', 7.5, 8.5, 9.2, 9.5],
-      ['Agile coach', 6.5, 8.3, 9.0, 9.4],
-      ['Quality engineer', 7.0, 8.5, 8.8, 9.4],
-      ['Productivity engineer', 6.5, 8.2, 8.8, 9.3],
-      ['Head of engineering', 6.5, 7.8, 8.6, 9.2]
+      ['Architect', 7.0, 8.5, 9.0, 9.5, 9.2, 9.5],
+      ['Product manager', 7.0, 8.5, 9.3, 9.5, 9.2, 9.5],
+      ['Quality engineer', 7.0, 8.5, 8.8, 9.4, 9.2, 9.4],
+      ['Head of engineering', 6.5, 7.8, 8.6, 9.2, 9.0, 9.4],
+      ['Productivity engineer', 6.5, 8.2, 8.8, 9.3, 9.2, 9.4],
+      ['Agile coach', 6.5, 8.3, 9.0, 9.4, 9.2, 9.3],
+      ['UX designer', 7.5, 8.5, 9.2, 9.5, 9.0, 9.3],
+      ['CEO', null, null, null, null, 8.7, 8.9]
     ];
-    var avg = [1, 2, 3, 4].map(function (i) { return reviewers.reduce(function (s, r) { return s + r[i]; }, 0) / reviewers.length; });
+    var N = 6;
+    var cols = [], avg = [];
+    for (var k = 1; k <= N; k++) {
+      var vals = reviewers.map(function (r) { return r[k]; }).filter(function (v) { return v != null; });
+      cols.push(vals);
+      avg.push(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length);
+    }
     var target = 9.1;
     var svg = document.getElementById('sc');
     var W = 760, H = 280, m = { l: 44, r: 110, t: 18, b: 40 };
-    var X = function (i) { return m.l + 40 + i * (W - m.l - m.r - 80) / 3; };
+    var X = function (i) { return m.l + 40 + i * (W - m.l - m.r - 80) / (N - 1); };
     var Y = function (v) { return H - m.b - (v - 6) / 4 * (H - m.t - m.b); };
     [6, 7, 8, 9, 10].forEach(function (v) {
       el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), 'class': v === 6 ? 'axis' : 'grid' }, svg);
@@ -423,15 +470,17 @@
     el('polyline', { points: avg.map(function (v, i) { return X(i) + ',' + Y(v); }).join(' '), 'class': 'l1' }, svg);
     el('text', { x: X(0), y: Y(avg[0]) + 22, 'text-anchor': 'middle', 'class': 'strong' }, svg, avg[0].toFixed(1));
     el('text', { x: X(3), y: Y(avg[3]) - 12, 'text-anchor': 'middle', 'class': 'strong' }, svg, avg[3].toFixed(1));
+    el('text', { x: X(4), y: Y(avg[4]) + 22, 'text-anchor': 'middle', 'class': 'strong' }, svg, 'CEO joins: ' + avg[4].toFixed(2));
+    el('text', { x: X(N - 1), y: Y(avg[N - 1]) - 12, 'text-anchor': 'middle', 'class': 'strong' }, svg, avg[N - 1].toFixed(1));
     avg.forEach(function (v, i) {
       el('circle', { cx: X(i), cy: Y(v), r: 5, 'class': 'd1' }, svg);
       var hit = el('circle', { cx: X(i), cy: Y(v), r: 16, fill: 'transparent', tabindex: 0 }, svg);
-      var lo = Math.min.apply(null, reviewers.map(function (r) { return r[i + 1]; }));
-      var hi = Math.max.apply(null, reviewers.map(function (r) { return r[i + 1]; }));
+      var lo = Math.min.apply(null, cols[i]);
+      var hi = Math.max.apply(null, cols[i]);
       function show() {
         var r = svg.getBoundingClientRect();
         showTip('Round ' + (i + 1), [
-          { value: v.toFixed(2), label: 'average of seven', color: cssVar('--series-1') },
+          { value: v.toFixed(2), label: 'average of ' + cols[i].length + ' reviewers', color: cssVar('--series-1') },
           { value: lo.toFixed(1) + ' to ' + hi.toFixed(1), label: 'lowest to highest' }
         ], r.left + X(i) / W * r.width, r.top + Y(v) / H * r.height);
       }
@@ -441,7 +490,11 @@
     var tb = document.querySelector('#sc-table tbody');
     reviewers.forEach(function (r) {
       var tr = document.createElement('tr');
-      r.forEach(function (c, i) { var td = document.createElement('td'); if (i) { td.className = 'num'; td.textContent = c.toFixed(1); } else td.textContent = c; tr.appendChild(td); });
+      r.forEach(function (c, i) {
+        var td = document.createElement('td');
+        if (i) { td.className = 'num'; td.textContent = c == null ? '' : c.toFixed(1); } else td.textContent = c;
+        tr.appendChild(td);
+      });
       tb.appendChild(tr);
     });
     var tr = document.createElement('tr'); tr.className = 'total';
