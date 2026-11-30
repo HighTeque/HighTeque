@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering productivity with AI: briefing</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --page: #f9f9f9;
+    --surface-1: #ffffff;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --grid: #e7e7e7;
+    --axis: #c2c2c2;
+    --border: rgba(11,11,11,0.10);
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --wash: rgba(37,125,224,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --page: #0b0b0b;
+      --surface-1: #191919;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --grid: #303030;
+      --axis: #474747;
+      --border: rgba(255,255,255,0.10);
+      --series-1: #338ced;
+      --series-2: #e76624;
+      --wash: rgba(51,140,237,0.12);
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface-1: #191919;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255,255,255,0.10);
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --wash: rgba(51,140,237,0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body.viz-root {
+    background: var(--page);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; font-weight: 650; }
+  h2 { font-size: 18px; margin: 0 0 4px; font-weight: 650; }
+  p { margin: 0 0 10px; }
+  .lede { color: var(--text-secondary); max-width: 68ch; margin-bottom: 24px; }
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin: 0 0 18px;
+  }
+  figure { margin: 0; }
+  .sub { color: var(--text-secondary); font-size: 13.5px; margin: 0 0 14px; max-width: 72ch; }
+  .note { color: var(--text-secondary); font-size: 12.5px; margin: 12px 0 0; }
+
+  /* stat tiles */
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 18px; }
+  .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .tile .value { font-size: 28px; font-weight: 650; line-height: 1.15; }
+  .tile .label { color: var(--text-secondary); font-size: 12.5px; margin-top: 4px; }
+  @media (max-width: 720px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+
+  /* horizontal bars */
+  .hbars { display: grid; grid-template-columns: minmax(150px, 250px) 1fr; column-gap: 14px; row-gap: 14px; align-items: center; }
+  .hbars .name { font-size: 13.5px; }
+  .hbars .name small { display: block; color: var(--text-secondary); font-size: 12px; }
+  .hbars .track { position: relative; height: 20px; border-left: 1px solid var(--axis); display: flex; align-items: center; }
+  .hbars .bar { height: 20px; background: var(--series-1); border-radius: 0 4px 4px 0; outline: none; }
+  .hbars .bar:hover, .hbars .bar:focus-visible { filter: brightness(1.12); }
+  .hbars .val { margin-left: 8px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  @media (max-width: 560px) { .hbars { grid-template-columns: 1fr; row-gap: 4px; } .hbars .track { margin-bottom: 10px; } }
+
+  /* svg charts */
+  svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
+  svg.chart text { font-family: inherit; fill: var(--text-secondary); font-size: 12px; }
+  svg.chart .strong { fill: var(--text-primary); font-weight: 600; }
+  svg.chart .grid { stroke: var(--grid); stroke-width: 1; }
+  svg.chart .axis { stroke: var(--axis); stroke-width: 1; }
+  svg.chart .l1 { stroke: var(--series-1); fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  svg.chart .l2 { stroke: var(--series-2); fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  svg.chart .d1 { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; }
+  svg.chart .d2 { fill: var(--series-2); stroke: var(--surface-1); stroke-width: 2; }
+  svg.chart .ink { fill: var(--text-primary); stroke: var(--surface-1); stroke-width: 2; }
+  svg.chart .cross { stroke: var(--axis); stroke-width: 1; visibility: hidden; }
+  svg.chart .ref { stroke: var(--axis); stroke-width: 1; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary); margin: 0 0 8px; }
+  .legend span::before { content: ""; display: inline-block; width: 16px; height: 2px; vertical-align: middle; margin-right: 6px; background: var(--k); }
+
+  /* tooltip */
+  #tip {
+    position: fixed; z-index: 10; pointer-events: none; display: none;
+    background: var(--surface-1); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); max-width: 260px;
+  }
+  #tip .t { color: var(--text-secondary); margin-bottom: 4px; }
+  #tip .r { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  #tip .r b { font-weight: 650; }
+  #tip .r i { width: 12px; height: 2px; display: inline-block; }
+  #tip .r span { color: var(--text-secondary); }
+
+  /* tables */
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--text-secondary); font-weight: 600; font-size: 12.5px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 14px; }
+  tr.total td { font-weight: 650; border-bottom: none; }
+  details { margin-top: 12px; }
+  details summary { cursor: pointer; color: var(--text-secondary); font-size: 12.5px; }
+  details table { margin-top: 8px; }
+  .scroll { overflow-x: auto; }
+  .scroll svg.chart { min-width: 600px; }
+  .scroll table.wide { min-width: 560px; }
+
+  /* diagram */
+  .flow { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr; gap: 0; align-items: stretch; }
+  .flow .col { display: flex; flex-direction: column; gap: 8px; }
+  .flow .head { font-size: 12.5px; color: var(--text-secondary); font-weight: 600; margin-bottom: 2px; }
+  .flow .box { border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 13px; background: var(--surface-1); flex: 1; }
+  .flow .box b { display: block; font-weight: 650; }
+  .flow .box span { color: var(--text-secondary); font-size: 12.5px; }
+  .flow .box.hl { background: var(--wash); border-color: var(--series-1); }
+  .flow .arrow { display: flex; align-items: center; justify-content: center; color: var(--axis); font-size: 20px; }
+  @media (max-width: 720px) {
+    .flow { grid-template-columns: 1fr; }
+    .flow .arrow { transform: rotate(90deg); padding: 6px 0; }
+  }
+</style>
+</head>
+<body class="viz-root">
+<main>
+  <h1>Engineering productivity with AI: what to measure and how to plan headcount on it</h1>
+  <p class="lede">Two headline numbers, two warning lights, sixteen measures underneath. Built from first principles and stress-tested by seven critical reviewers over four rounds. All figures in the examples are assumptions to be replaced by your own measurements.</p>
+
+  <div class="tiles">
+    <div class="tile"><div class="value">16.7%</div><div class="label">of capacity is freed by a 20% gain. Not 20%.</div></div>
+    <div class="tile"><div class="value">about 10%</div><div class="label">measured gain at which AI capacity costs the same as a hire (example)</div></div>
+    <div class="tile"><div class="value">16</div><div class="label">measures to run: one page for the CEO, four numbers per team</div></div>
+    <div class="tile"><div class="value">9.4 / 10</div><div class="label">average score from seven reviewers after four rounds (start: 6.9)</div></div>
+  </div>
+
+  <section class="card">
+    <figure id="fig-chain">
+      <h2>"40% faster coding" becomes about 10% you can plan on</h2>
+      <p class="sub">Each step removes part of the headline claim. Illustrative: build, test and debug work is 55% of the week, AI is used on 80% of it, two thirds of the saving survives the bottlenecks, and a quarter of the gain stays with the teams.</p>
+      <div class="hbars" id="chain"></div>
+      <details>
+        <summary>Show as table</summary>
+        <table id="chain-table"><thead><tr><th>Step</th><th class="num">Value</th><th>What removes the rest</th></tr></thead><tbody></tbody></table>
+      </details>
+    </figure>
+  </section>
+
+  <section class="card">
+    <figure id="fig-system">
+      <h2>How the pieces fit</h2>
+      <p class="sub">Team-level data rolls up into one page for the CEO. Each line on that page answers one decision.</p>
+      <div class="flow">
+        <div class="col">
+          <div class="head">What is measured</div>
+          <div class="box"><b>Team page: 4 numbers</b><span>Lead time, defects that reached users, rework share, team pulse</span></div>
+          <div class="box"><b>Organisation: 12 more lines</b><span>Throughput, change failures, security findings, code health, review, AI use, AI cost, user outcomes</span></div>
+          <div class="box"><b>Rules agreed first</b><span>No individual data, no team rankings, teams keep a quarter of the gain</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true">&rarr;</div>
+        <div class="col">
+          <div class="head">What the CEO sees each quarter</div>
+          <div class="box hl"><b>Total change</b><span>Output per engineer versus baseline, all causes</span></div>
+          <div class="box hl"><b>AI share of that change</b><span>With a range and an evidence grade</span></div>
+          <div class="box"><b>Capacity light</b><span>Quality, code health and team health holding?</span></div>
+          <div class="box"><b>Value light</b><span>Are shipped features working for users?</span></div>
+          <div class="box"><b>Bottleneck and AI cost</b><span>Where waiting grew, and cost per unit gained</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true">&rarr;</div>
+        <div class="col">
+          <div class="head">What it decides</div>
+          <div class="box"><b>How many people the roadmap needs</b><span>From total change</span></div>
+          <div class="box"><b>Whether AI is worth its cost</b><span>From the AI share and AI cost</span></div>
+          <div class="box"><b>Whether a gain may be planned on</b><span>From the capacity light</span></div>
+          <div class="box"><b>What the gain is used for</b><span>From the value light</span></div>
+          <div class="box"><b>Where to add capacity</b><span>From the bottleneck</span></div>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="card">
+    <figure id="fig-breakeven">
+      <h2>AI capacity is cheaper than hiring only above about 10% measured gain</h2>
+      <p class="sub">Cost of one extra engineer-year of roadmap capacity, by measured gain. Worked example: 100 engineers, 68.5 on change work, 6k all-in AI cost per engineer per year, 120k loaded cost per person, 26k of product and design capacity per unit on both routes.</p>
+      <div class="legend"><span style="--k: var(--series-1)">Through AI</span><span style="--k: var(--series-2)">Through a hire</span></div>
+      <div class="scroll"><svg class="chart" id="be" viewBox="0 0 760 340" role="img" aria-label="Line chart: cost per extra unit of capacity through AI falls from 260 thousand at 5 percent gain to 65 thousand at 30 percent gain. A hire costs 146 thousand. The lines cross at about 10 percent."></svg></div>
+      <details>
+        <summary>Show as table</summary>
+        <table id="be-table"><thead><tr><th class="num">Measured gain</th><th class="num">Through AI</th><th class="num">Through a hire</th></tr></thead><tbody></tbody></table>
+      </details>
+      <p class="note">A hire also arrives 3 to 6 months later and then ramps up. The comparison charges AI cost on all 100 engineers but counts the gain on 68.5, so it is on the cautious side.</p>
+    </figure>
+  </section>
+
+  <section class="card">
+    <h2>The same example as a headcount plan</h2>
+    <p class="sub">Roadmap choice: 10% more change work. Without any gain that needs 108.5 engineers. Planning uses the gain after the teams' quarter share.</p>
+    <div class="scroll"><table class="wide">
+      <thead><tr><th>Scenario</th><th class="num">Measured gain</th><th class="num">Engineers needed</th><th class="num">Hires avoided</th><th class="num">Avoided cost</th><th class="num">AI cost</th><th class="num">Net</th></tr></thead>
+      <tbody>
+        <tr><td>Low</td><td class="num">6%</td><td class="num">105.2</td><td class="num">3.3</td><td class="num">0.40m</td><td class="num">0.63m</td><td class="num">−0.23m</td></tr>
+        <tr><td>Central</td><td class="num">14%</td><td class="num">101.2</td><td class="num">7.3</td><td class="num">0.88m</td><td class="num">0.61m</td><td class="num">+0.27m</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Or hold at 100 engineers: the central case then delivers 75.7 of the 77 roadmap units, against 68.5 with no gain. These are hires avoided against a plan, not cash.</p>
+    <details>
+      <summary>How a gain converts to freed capacity</summary>
+      <table>
+        <thead><tr><th class="num">Gain</th><th class="num">Capacity freed</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td class="num">10%</td><td class="num">9.1%</td><td rowspan="5">People needed = work ÷ (1 + gain). Doubling output halves the people needed; it does not remove all of them.</td></tr>
+          <tr><td class="num">20%</td><td class="num">16.7%</td></tr>
+          <tr><td class="num">30%</td><td class="num">23.1%</td></tr>
+          <tr><td class="num">50%</td><td class="num">33.3%</td></tr>
+          <tr><td class="num">100%</td><td class="num">50.0%</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </section>
+
+  <section class="card">
+    <figure id="fig-scores">
+      <h2>Review score rose from 6.9 to 9.4 in four rounds</h2>
+      <p class="sub">Average of seven independent reviewers, each scoring the full proposal out of 10 on the same scale every round. No reviewer was down-weighted.</p>
+      <div class="scroll"><svg class="chart" id="sc" viewBox="0 0 760 280" role="img" aria-label="Line chart: average review score by round. Round 1: 6.9. Round 2: 8.3. Round 3: 9.0. Round 4: 9.4. Target 9.1."></svg></div>
+      <table id="sc-table" style="margin-top:14px"><thead><tr><th>Reviewer</th><th class="num">Round 1</th><th class="num">Round 2</th><th class="num">Round 3</th><th class="num">Round 4</th></tr></thead><tbody></tbody></table>
+    </figure>
+  </section>
+
+  <p class="note">Source: first-principles model and structured review, 30 November 2026. No external benchmarks were used. Full framework: README.md in this folder.</p>
+</main>
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var tip = document.getElementById('tip');
+
+  function el(name, attrs, parent, text) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function showTip(title, rows, x, y) {
+    tip.textContent = '';
+    var t = document.createElement('div'); t.className = 't'; t.textContent = title; tip.appendChild(t);
+    rows.forEach(function (r) {
+      var d = document.createElement('div'); d.className = 'r';
+      if (r.color) { var i = document.createElement('i'); i.style.background = r.color; d.appendChild(i); }
+      var b = document.createElement('b'); b.textContent = r.value; d.appendChild(b);
+      var s = document.createElement('span'); s.textContent = r.label; d.appendChild(s);
+      tip.appendChild(d);
+    });
+    tip.style.display = 'block';
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(window.innerWidth - w - 8, Math.max(8, x + 14));
+    var top = y - h - 12; if (top < 8) top = y + 16;
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  function hideTip() { tip.style.display = 'none'; }
+  function cssVar(name) { return getComputedStyle(document.body).getPropertyValue(name).trim(); }
+
+  /* ---------- Chart 1: the chain ---------- */
+  var chain = [
+    { name: 'Time saved on a task when AI is used', note: 'the headline claim', v: 40, why: 'Applies only to the work AI is used on' },
+    { name: 'Potential gain across the whole week', note: 'only part of the week is build work', v: 21, why: '55% of the week x 80% AI use x 40% saved = 18% of time freed' },
+    { name: 'Gain that shows up as shipped work', note: 'the rest waits in review, test and release', v: 14, why: 'Two thirds survives the bottlenecks' },
+    { name: 'Gain you can plan headcount on', note: 'a quarter stays with the teams', v: 10.5, why: 'Team share for debt, learning and slack' }
+  ];
+  var box = document.getElementById('chain');
+  var ctb = document.querySelector('#chain-table tbody');
+  chain.forEach(function (d) {
+    var n = document.createElement('div'); n.className = 'name';
+    n.appendChild(document.createTextNode(d.name));
+    var sm = document.createElement('small'); sm.textContent = d.note; n.appendChild(sm);
+    var tr = document.createElement('div'); tr.className = 'track';
+    var bar = document.createElement('div'); bar.className = 'bar'; bar.tabIndex = 0;
+    bar.style.width = (d.v / 40 * 82) + '%';
+    bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', d.name + ': ' + d.v + '%');
+    var val = document.createElement('span'); val.className = 'val'; val.textContent = d.v + '%';
+    tr.appendChild(bar); tr.appendChild(val);
+    box.appendChild(n); box.appendChild(tr);
+    function show(ev) {
+      var r = bar.getBoundingClientRect();
+      var x = ev && ev.clientX != null ? ev.clientX : r.left + r.width / 2;
+      var y = ev && ev.clientY != null ? ev.clientY : r.top;
+      showTip(d.name, [{ value: d.v + '%', label: d.why }], x, y);
+    }
+    tr.addEventListener('pointermove', show); tr.addEventListener('pointerleave', hideTip);
+    bar.addEventListener('focus', function () { show(null); }); bar.addEventListener('blur', hideTip);
+    var row = document.createElement('tr');
+    [d.name, d.v + '%', d.why].forEach(function (t, i) { var td = document.createElement('td'); if (i === 1) td.className = 'num'; td.textContent = t; row.appendChild(td); });
+    ctb.appendChild(row);
+  });
+
+  /* ---------- Chart 2: break-even ---------- */
+  (function () {
+    var svg = document.getElementById('be');
+    var W = 760, H = 340, m = { l: 52, r: 128, t: 18, b: 46 };
+    var x0 = 5, x1 = 30, y0 = 0, y1 = 300;
+    var X = function (g) { return m.l + (g - x0) / (x1 - x0) * (W - m.l - m.r); };
+    var Y = function (v) { return H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b); };
+    var ai = function (g) { return 600 / (68.5 * 0.75 * g / 100) + 120 * 15 / 70; };
+    var hire = 120 + 120 * 15 / 70;
+    var be = 600 / (68.5 * 0.75 * 120) * 100;
+
+    [0, 100, 200, 300].forEach(function (v) {
+      el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), 'class': v === 0 ? 'axis' : 'grid' }, svg);
+      el('text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end' }, svg, v === 0 ? '0' : v + 'k');
+    });
+    [5, 10, 15, 20, 25, 30].forEach(function (g) {
+      el('text', { x: X(g), y: H - m.b + 18, 'text-anchor': 'middle' }, svg, g + '%');
+    });
+    el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle' }, svg, 'Measured gain in output per engineer');
+
+    var cross = el('line', { 'class': 'cross', y1: m.t, y2: H - m.b }, svg);
+
+    el('line', { x1: X(x0), x2: X(x1), y1: Y(hire), y2: Y(hire), 'class': 'l2' }, svg);
+    var pts = [];
+    for (var g = x0; g <= x1 + 1e-9; g += 0.25) pts.push(X(g).toFixed(1) + ',' + Y(ai(g)).toFixed(1));
+    el('polyline', { points: pts.join(' '), 'class': 'l1' }, svg);
+
+    // end labels
+    el('text', { x: X(x1) + 10, y: Y(ai(x1)) + 4, 'class': 'strong' }, svg, 'Through AI');
+    el('text', { x: X(x1) + 10, y: Y(ai(x1)) + 19 }, svg, Math.round(ai(x1)) + 'k at 30%');
+    el('text', { x: X(x1) + 10, y: Y(hire) + 4, 'class': 'strong' }, svg, 'Through a hire');
+    el('text', { x: X(x1) + 10, y: Y(hire) + 19 }, svg, Math.round(hire) + 'k');
+
+    // annotated points
+    el('circle', { cx: X(6), cy: Y(ai(6)), r: 5, 'class': 'd1' }, svg);
+    el('text', { x: X(6) + 10, y: Y(ai(6)) - 2, 'class': 'strong' }, svg, 'Low case: ' + Math.round(ai(6)) + 'k');
+    el('circle', { cx: X(14), cy: Y(ai(14)), r: 5, 'class': 'd1' }, svg);
+    el('text', { x: X(14) - 9, y: Y(ai(14)) + 20, 'text-anchor': 'end', 'class': 'strong' }, svg, 'Central case: ' + Math.round(ai(14)) + 'k');
+    el('circle', { cx: X(be), cy: Y(hire), r: 5, 'class': 'ink' }, svg);
+    el('text', { x: X(be) + 8, y: Y(hire) - 10, 'class': 'strong' }, svg, 'Break-even at about 10%');
+
+    var focus1 = el('circle', { r: 5, 'class': 'd1', visibility: 'hidden' }, svg);
+    var hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent', tabindex: 0 }, svg);
+    function at(g, cx, cy) {
+      g = Math.max(x0, Math.min(x1, Math.round(g * 2) / 2));
+      cross.setAttribute('x1', X(g)); cross.setAttribute('x2', X(g)); cross.style.visibility = 'visible';
+      focus1.setAttribute('cx', X(g)); focus1.setAttribute('cy', Y(ai(g))); focus1.setAttribute('visibility', 'visible');
+      showTip('Measured gain ' + g + '%', [
+        { value: Math.round(ai(g)) + 'k', label: 'through AI', color: cssVar('--series-1') },
+        { value: Math.round(hire) + 'k', label: 'through a hire', color: cssVar('--series-2') }
+      ], cx, cy);
+    }
+    function off() { cross.style.visibility = 'hidden'; focus1.setAttribute('visibility', 'hidden'); hideTip(); }
+    hit.addEventListener('pointermove', function (ev) {
+      var r = svg.getBoundingClientRect();
+      var px = (ev.clientX - r.left) / r.width * W;
+      at(x0 + (px - m.l) / (W - m.l - m.r) * (x1 - x0), ev.clientX, ev.clientY);
+    });
+    hit.addEventListener('pointerleave', off);
+    var kg = 14;
+    hit.addEventListener('focus', function () { var r = svg.getBoundingClientRect(); at(kg, r.left + X(kg) / W * r.width, r.top + Y(ai(kg)) / H * r.height); });
+    hit.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+      kg = Math.max(x0, Math.min(x1, kg + (ev.key === 'ArrowRight' ? 1 : -1)));
+      var r = svg.getBoundingClientRect(); at(kg, r.left + X(kg) / W * r.width, r.top + Y(ai(kg)) / H * r.height); ev.preventDefault();
+    });
+    hit.addEventListener('blur', off);
+
+    var tb = document.querySelector('#be-table tbody');
+    [5, 6, 8, 10, 14, 20, 25, 30].forEach(function (g) {
+      var tr = document.createElement('tr');
+      [g + '%', Math.round(ai(g)) + 'k', Math.round(hire) + 'k'].forEach(function (t) { var td = document.createElement('td'); td.className = 'num'; td.textContent = t; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  })();
+
+  /* ---------- Chart 3: review scores ---------- */
+  (function () {
+    var reviewers = [
+      ['Architect', 7.0, 8.5, 9.0, 9.5],
+      ['Product manager', 7.0, 8.5, 9.3, 9.5],
+      ['UX designer', 7.5, 8.5, 9.2, 9.5],
+      ['Agile coach', 6.5, 8.3, 9.0, 9.4],
+      ['Quality engineer', 7.0, 8.5, 8.8, 9.4],
+      ['Productivity engineer', 6.5, 8.2, 8.8, 9.3],
+      ['Head of engineering', 6.5, 7.8, 8.6, 9.2]
+    ];
+    var avg = [1, 2, 3, 4].map(function (i) { return reviewers.reduce(function (s, r) { return s + r[i]; }, 0) / reviewers.length; });
+    var target = 9.1;
+    var svg = document.getElementById('sc');
+    var W = 760, H = 280, m = { l: 44, r: 110, t: 18, b: 40 };
+    var X = function (i) { return m.l + 40 + i * (W - m.l - m.r - 80) / 3; };
+    var Y = function (v) { return H - m.b - (v - 6) / 4 * (H - m.t - m.b); };
+    [6, 7, 8, 9, 10].forEach(function (v) {
+      el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), 'class': v === 6 ? 'axis' : 'grid' }, svg);
+      el('text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end' }, svg, String(v));
+    });
+    avg.forEach(function (_, i) { el('text', { x: X(i), y: H - m.b + 18, 'text-anchor': 'middle' }, svg, 'Round ' + (i + 1)); });
+    el('line', { x1: m.l, x2: W - m.r, y1: Y(target), y2: Y(target), 'class': 'ref' }, svg);
+    el('text', { x: W - m.r + 10, y: Y(target) + 4 }, svg, 'Target ' + target.toFixed(1));
+    el('polyline', { points: avg.map(function (v, i) { return X(i) + ',' + Y(v); }).join(' '), 'class': 'l1' }, svg);
+    el('text', { x: X(0), y: Y(avg[0]) + 22, 'text-anchor': 'middle', 'class': 'strong' }, svg, avg[0].toFixed(1));
+    el('text', { x: X(3), y: Y(avg[3]) - 12, 'text-anchor': 'middle', 'class': 'strong' }, svg, avg[3].toFixed(1));
+    avg.forEach(function (v, i) {
+      el('circle', { cx: X(i), cy: Y(v), r: 5, 'class': 'd1' }, svg);
+      var hit = el('circle', { cx: X(i), cy: Y(v), r: 16, fill: 'transparent', tabindex: 0 }, svg);
+      var lo = Math.min.apply(null, reviewers.map(function (r) { return r[i + 1]; }));
+      var hi = Math.max.apply(null, reviewers.map(function (r) { return r[i + 1]; }));
+      function show() {
+        var r = svg.getBoundingClientRect();
+        showTip('Round ' + (i + 1), [
+          { value: v.toFixed(2), label: 'average of seven', color: cssVar('--series-1') },
+          { value: lo.toFixed(1) + ' to ' + hi.toFixed(1), label: 'lowest to highest' }
+        ], r.left + X(i) / W * r.width, r.top + Y(v) / H * r.height);
+      }
+      hit.addEventListener('pointerenter', show); hit.addEventListener('pointerleave', hideTip);
+      hit.addEventListener('focus', show); hit.addEventListener('blur', hideTip);
+    });
+    var tb = document.querySelector('#sc-table tbody');
+    reviewers.forEach(function (r) {
+      var tr = document.createElement('tr');
+      r.forEach(function (c, i) { var td = document.createElement('td'); if (i) { td.className = 'num'; td.textContent = c.toFixed(1); } else td.textContent = c; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    var tr = document.createElement('tr'); tr.className = 'total';
+    var td = document.createElement('td'); td.textContent = 'Average'; tr.appendChild(td);
+    avg.forEach(function (v) { var c = document.createElement('td'); c.className = 'num'; c.textContent = v.toFixed(2); tr.appendChild(c); });
+    tb.appendChild(tr);
+  })();
+})();
+</script>
+</body>
+</html>
