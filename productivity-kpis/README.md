@@ -4,7 +4,7 @@
 
 Built from first principles, without external benchmarks. Every number in an example is an assumption to be replaced by your own measurement. Stress-tested by seven specialist reviewer roles and a CEO over six rounds (final average 9.3 out of 10, see "How this was reviewed").
 
-Visual summary: [briefing.html](briefing.html).
+Visual summary: [briefing.html](briefing.html). Comparison with the knowledge base: [kb-comparison.md](kb-comparison.md).
 
 How to read this: Part 1 is what runs in year one. Part 2 is the reality check: what flies, what flies with effort, what will not fly. Part 3 is the full set, kept as the year-two target and reference.
 
@@ -388,4 +388,4 @@ The document above is the version scored 9.34, plus the reviewers' last one-line
 - Everything depends on tracker data: mapping a year of history onto six item classes, and linking changes to deploys and incidents. The two-week readiness check exists to find that out before anything is promised.
 - The hiring reserve, the no-ranking rule and protected time are promises. A paper design cannot show they will be kept when total change first disappoints or leadership changes.
 - The reviewers were AI agents playing these roles, not people holding those jobs. Treat the scores as a stress test, not as sign-off from your own organisation.
-- All figures in the examples are assumptions. No external benchmark was used.
+- All figures in the examples are assumptions. No external benchmark was used to build the framework. A comparison with the knowledge base came afterwards and is kept separate in [kb-comparison.md](kb-comparison.md): it finds the starting assumptions of the example optimistic and the resulting gain range in line with measured figures.

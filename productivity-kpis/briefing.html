@@ -16,6 +16,7 @@
     --border: rgba(11,11,11,0.10);
     --series-1: #257de0;
     --series-2: #f47230;
+    --series-neg: #ec4647;
     --wash: rgba(37,125,224,0.08);
   }
   @media (prefers-color-scheme: dark) {
@@ -30,6 +31,7 @@
       --border: rgba(255,255,255,0.10);
       --series-1: #338ced;
       --series-2: #e76624;
+      --series-neg: #eb6263;
       --wash: rgba(51,140,237,0.12);
     }
   }
@@ -44,6 +46,7 @@
     --border: rgba(255,255,255,0.10);
     --series-1: #338ced;
     --series-2: #e76624;
+    --series-neg: #eb6263;
     --wash: rgba(51,140,237,0.12);
   }
 
@@ -104,6 +107,38 @@
   svg.chart .ref { stroke: var(--axis); stroke-width: 1; }
   .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary); margin: 0 0 8px; }
   .legend span::before { content: ""; display: inline-block; width: 16px; height: 2px; vertical-align: middle; margin-right: 6px; background: var(--k); }
+
+
+  /* range rows: knowledge base versus ours */
+  .keys { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary); margin: 0 0 12px; align-items: center; }
+  .keys i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .keys .kdot { width: 10px; height: 10px; border-radius: 50%; background: var(--series-1); }
+  .keys .kband { width: 18px; height: 8px; border-radius: 4px; background: var(--series-2); }
+  .keys .kpos { width: 14px; height: 10px; border-radius: 0 3px 3px 0; background: var(--series-1); }
+  .keys .kneg { width: 14px; height: 10px; border-radius: 3px 0 0 3px; background: var(--series-neg); }
+  .rng { display: grid; grid-template-columns: minmax(150px, 240px) 1fr; column-gap: 14px; row-gap: 16px; align-items: center; }
+  .rng .name, .dv .name { font-size: 13.5px; }
+  .rng .name small, .dv .name small { display: block; color: var(--text-secondary); font-size: 12px; }
+  .rng .track { position: relative; height: 52px; border-left: 1px solid var(--axis); outline: none; }
+  .rng .band { position: absolute; top: 22px; height: 8px; border-radius: 4px; background: var(--series-2); }
+  .rng .med { position: absolute; top: 18px; width: 2px; height: 16px; margin-left: -1px; background: var(--text-primary); }
+  .rng .dot { position: absolute; top: 20px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--series-1); box-shadow: 0 0 0 2px var(--surface-1); }
+  .rng .lab { position: absolute; font-size: 12.5px; white-space: nowrap; }
+  .rng .lab.up { top: 0; font-weight: 600; transform: translateX(-50%); }
+  .rng .lab.down { top: 36px; color: var(--text-secondary); }
+  .rng .axisrow { position: relative; height: 18px; border-left: 1px solid transparent; }
+  .rng .axisrow span { position: absolute; font-size: 12px; color: var(--text-secondary); transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+  @media (max-width: 560px) { .rng, .dv { grid-template-columns: 1fr !important; row-gap: 4px !important; } .rng .track, .dv .track { margin-bottom: 10px; } .rng .axisgap { display: none; } }
+
+  /* diverging bars */
+  .dv { display: grid; grid-template-columns: minmax(150px, 240px) 1fr; column-gap: 14px; row-gap: 12px; align-items: center; }
+  .dv .track { position: relative; height: 20px; outline: none; }
+  .dv .zero { position: absolute; left: 50%; top: -6px; bottom: -6px; width: 1px; background: var(--axis); }
+  .dv .bar { position: absolute; top: 0; height: 20px; }
+  .dv .bar.pos { left: 50%; background: var(--series-1); border-radius: 0 4px 4px 0; }
+  .dv .bar.neg { right: 50%; background: var(--series-neg); border-radius: 4px 0 0 4px; }
+  .dv .track:hover .bar, .dv .track:focus-visible .bar { filter: brightness(1.12); }
+  .dv .val { position: absolute; top: 0; line-height: 20px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 
   /* tooltip */
   #tip {
@@ -284,6 +319,33 @@
   </section>
 
   <section class="card">
+    <figure id="fig-kbrange">
+      <h2>Against the knowledge base: starting assumptions look optimistic, the bottom line holds</h2>
+      <p class="sub">The framework was built without outside sources. Afterwards its example figures were compared with what the knowledge base holds. Most of those figures come from one vendor of a measurement platform and have no control group.</p>
+      <div class="keys"><span><i class="kdot"></i>Assumption in the framework's example</span><span><i class="kband"></i>Figure in the knowledge base</span></div>
+      <div class="rng" id="kbr"></div>
+      <details>
+        <summary>Show as table</summary>
+        <table id="kbr-table"><thead><tr><th>Quantity</th><th class="num">Framework example</th><th class="num">Knowledge base</th><th>How solid</th></tr></thead><tbody></tbody></table>
+      </details>
+    </figure>
+  </section>
+
+  <section class="card">
+    <figure id="fig-kbnet">
+      <h2>At the median gain in the knowledge base, AI just pays for itself in the example</h2>
+      <p class="sub">Net result per year in the worked example for 100 engineers: cost of hires avoided minus AI cost, by gain in output per engineer. Knowledge-base gains are PR throughput across 400+ companies, November 2024 to February 2026.</p>
+      <div class="keys"><span><i class="kneg"></i>AI costs more than it saves</span><span><i class="kpos"></i>AI saves more than it costs</span></div>
+      <div class="dv" id="kbn"></div>
+      <details>
+        <summary>Show as table</summary>
+        <table id="kbn-table"><thead><tr><th>Gain</th><th>Where the figure comes from</th><th class="num">Engineers needed</th><th class="num">Hires avoided</th><th class="num">Net per year</th></tr></thead><tbody></tbody></table>
+      </details>
+      <p class="note">If AI cost doubles, break-even moves from about 7% to about 15%, above both the median and the mean in the knowledge base. Its trend data shows AI cost per developer rising steeply. Source: knowledge-base digests as reported by the knowledge-base session, 30 November 2026.</p>
+    </figure>
+  </section>
+
+  <section class="card">
     <figure id="fig-scores">
       <h2>Review score rose from 6.9 to 9.3 over six rounds</h2>
       <p class="sub">Average of the reviewers in each round, each scoring the full proposal out of 10 on the same scale. Seven specialists reviewed rounds 1 to 4. A CEO then scored the round-4 version 7.0 for realism and joined rounds 5 and 6. No reviewer was down-weighted.</p>
@@ -292,7 +354,7 @@
     </figure>
   </section>
 
-  <p class="note">The CEO first reviewed the round-4 version separately and scored it 7.0; that score is not in the round-4 average. Source: first-principles model and structured review, 30 November 2026. No external benchmarks were used. Full framework: README.md in this folder.</p>
+  <p class="note">The CEO first reviewed the round-4 version separately and scored it 7.0; that score is not in the round-4 average. Source: first-principles model and structured review, 30 November 2026. No external benchmarks were used. Full framework: README.md in this folder. Knowledge-base comparison: kb-comparison.md.</p>
 </main>
 <div id="tip" role="status" aria-live="polite"></div>
 
@@ -433,6 +495,107 @@
       var tr = document.createElement('tr');
       [g + '%', Math.round(ai(g)) + 'k', Math.round(hire) + 'k'].forEach(function (t) { var td = document.createElement('td'); td.className = 'num'; td.textContent = t; tr.appendChild(td); });
       tb.appendChild(tr);
+    });
+  })();
+
+  /* ---------- Knowledge base: ranges versus our assumptions ---------- */
+  (function () {
+    var MAX = 60;
+    var rows = [
+      { name: 'Share of the week AI can speed up', note: 'ours: build, test and debug', ours: [[55, '55%']], kb: [14, 50], kbl: '14 to 50%, depending on the definition',
+        t: ['55%', '14% writing code; 25 to 50% of shipping a feature', 'Weak: definitions differ, one thin study and one estimate'] },
+      { name: 'Time freed per week', note: 'knowledge base: self-reported', ours: [[17.6, '18%']], kb: [9, 15], kbl: '9 to 15% (3.6 to 6 hours)',
+        t: ['18% (7 hours)', '9 to 15% (3.6 to 6 hours)', 'Self-report, large sample (58,000 developers)'] },
+      { name: 'Gain in output per engineer', note: 'knowledge base: middle half of companies', ours: [[6, '6% low'], [14, '14% central']], kb: [2, 17], med: 7.8, kbl: '2 to 17%, median 7.8%',
+        t: ['6% low, 14% central', 'Median 7.8%, mean 13%, middle half 2 to 17%, bottom tenth negative', 'Vendor data, 400+ companies, no control group'] }
+    ];
+    var box = document.getElementById('kbr');
+    var tb = document.querySelector('#kbr-table tbody');
+    var pc = function (v) { return (v / MAX * 100) + '%'; };
+    rows.forEach(function (d) {
+      var n = document.createElement('div'); n.className = 'name';
+      n.appendChild(document.createTextNode(d.name));
+      var sm = document.createElement('small'); sm.textContent = d.note; n.appendChild(sm);
+      var tr = document.createElement('div'); tr.className = 'track'; tr.tabIndex = 0;
+      tr.setAttribute('role', 'img');
+      tr.setAttribute('aria-label', d.name + '. Framework example: ' + d.t[0] + '. Knowledge base: ' + d.t[1] + '.');
+      var band = document.createElement('div'); band.className = 'band';
+      band.style.left = pc(d.kb[0]); band.style.width = pc(d.kb[1] - d.kb[0]); tr.appendChild(band);
+      if (d.med != null) { var md = document.createElement('div'); md.className = 'med'; md.style.left = pc(d.med); tr.appendChild(md); }
+      var kl = document.createElement('div'); kl.className = 'lab down'; kl.style.left = pc(d.kb[0]); kl.textContent = d.kbl; tr.appendChild(kl);
+      d.ours.forEach(function (o) {
+        var dot = document.createElement('div'); dot.className = 'dot'; dot.style.left = pc(o[0]); tr.appendChild(dot);
+        var ol = document.createElement('div'); ol.className = 'lab up'; ol.style.left = pc(o[0]); ol.textContent = o[1]; tr.appendChild(ol);
+      });
+      function show(ev) {
+        var r = tr.getBoundingClientRect();
+        var x = ev && ev.clientX != null ? ev.clientX : r.left + r.width / 3;
+        var y = ev && ev.clientY != null ? ev.clientY : r.top;
+        showTip(d.name, [
+          { value: d.t[0], label: 'framework example', color: cssVar('--series-1') },
+          { value: d.t[1], label: 'knowledge base', color: cssVar('--series-2') }
+        ], x, y);
+      }
+      tr.addEventListener('pointermove', show); tr.addEventListener('pointerleave', hideTip);
+      tr.addEventListener('focus', function () { show(null); }); tr.addEventListener('blur', hideTip);
+      box.appendChild(n); box.appendChild(tr);
+      var row = document.createElement('tr');
+      [d.name, d.t[0], d.t[1], d.t[2]].forEach(function (t, i) { var td = document.createElement('td'); if (i === 1 || i === 2) td.className = 'num'; td.textContent = t; row.appendChild(td); });
+      tb.appendChild(row);
+    });
+    var gap = document.createElement('div'); gap.className = 'axisgap'; box.appendChild(gap);
+    var ax = document.createElement('div'); ax.className = 'axisrow';
+    [0, 20, 40, 60].forEach(function (v) { var sp = document.createElement('span'); sp.style.left = pc(v); sp.textContent = v + '%'; ax.appendChild(sp); });
+    box.appendChild(ax);
+  })();
+
+  /* ---------- Knowledge base: net result in the worked example ---------- */
+  (function () {
+    var netAt = function (g) {
+      var eng = 77 / (1 + g / 100) + 31.5, avoided = 108.5 - eng;
+      return { eng: eng, avoided: avoided, net: avoided * 0.12 - eng * 0.006 };
+    };
+    var rows = [
+      [2, 'knowledge base, lower quartile'],
+      [6, 'framework example, low case'],
+      [7.8, 'knowledge base, median'],
+      [13, 'knowledge base, mean'],
+      [14, 'framework example, central case'],
+      [17, 'knowledge base, upper quartile']
+    ];
+    var SCALE = 0.8;
+    var box = document.getElementById('kbn');
+    var tb = document.querySelector('#kbn-table tbody');
+    var fmt = function (v) { return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2) + 'm'; };
+    rows.forEach(function (d) {
+      var r = netAt(d[0]);
+      var n = document.createElement('div'); n.className = 'name';
+      n.appendChild(document.createTextNode(d[0] + '% gain'));
+      var sm = document.createElement('small'); sm.textContent = d[1]; n.appendChild(sm);
+      var tr = document.createElement('div'); tr.className = 'track'; tr.tabIndex = 0;
+      tr.setAttribute('role', 'img'); tr.setAttribute('aria-label', d[0] + '% gain, ' + d[1] + ': net ' + fmt(r.net) + ' per year');
+      var z = document.createElement('div'); z.className = 'zero'; tr.appendChild(z);
+      var w = Math.max(0.6, Math.abs(r.net) / SCALE * 40);
+      var bar = document.createElement('div'); bar.className = 'bar ' + (r.net >= 0 ? 'pos' : 'neg'); bar.style.width = w + '%'; tr.appendChild(bar);
+      var val = document.createElement('div'); val.className = 'val'; val.textContent = fmt(r.net);
+      if (r.net >= 0) val.style.left = 'calc(' + (50 + w) + '% + 8px)'; else val.style.right = 'calc(' + (50 + w) + '% + 8px)';
+      tr.appendChild(val);
+      function show(ev) {
+        var b = tr.getBoundingClientRect();
+        var x = ev && ev.clientX != null ? ev.clientX : b.left + b.width / 2;
+        var y = ev && ev.clientY != null ? ev.clientY : b.top;
+        showTip(d[0] + '% gain (' + d[1] + ')', [
+          { value: fmt(r.net), label: 'net per year' },
+          { value: r.avoided.toFixed(1), label: 'hires avoided' },
+          { value: r.eng.toFixed(1), label: 'engineers needed' }
+        ], x, y);
+      }
+      tr.addEventListener('pointermove', show); tr.addEventListener('pointerleave', hideTip);
+      tr.addEventListener('focus', function () { show(null); }); tr.addEventListener('blur', hideTip);
+      box.appendChild(n); box.appendChild(tr);
+      var row = document.createElement('tr');
+      [d[0] + '%', d[1], r.eng.toFixed(1), r.avoided.toFixed(1), fmt(r.net)].forEach(function (t, i) { var td = document.createElement('td'); if (i >= 2) td.className = 'num'; td.textContent = t; row.appendChild(td); });
+      tb.appendChild(row);
     });
   })();
 
