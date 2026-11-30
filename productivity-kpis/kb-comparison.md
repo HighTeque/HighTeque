@@ -51,6 +51,23 @@ Same example as in the README: 100 engineers, roadmap growing 10%, 120k per pers
 - With AI cost at 12k, break-even moves to about 15%, above both the median and the mean. Net at the median gain is then −0.57m.
 - So on the knowledge base's own numbers, a typical company should not expect AI to pay for itself through headcount. The case for AI rests on what the extra capacity is used for.
 
+## Which named sources are in this comparison
+
+- **DX: yes, it is the main source.** Its figures are totals across its customers (400+ and 500+ companies), not case studies of named companies.
+- **Named frameworks: yes, five.** The knowledge base holds DORA, SPACE, DevEx, DX Core 4 and DX's AI Measurement Framework [measurement-frameworks]. DORA is the research programme run by Google.
+- **Google or any other named company: no.** The knowledge-base answer contained no company case. Studies are cited without names: 16 experienced developers [S154], more than 100,000 developers [S369], a survey of 58,000 developers [S337], and "another vendor" [S157].
+
+A follow-up asking the knowledge-base session for named company examples was sent on 30 November 2026. Whatever it returns will be added here.
+
+How our year-one measures line up with DORA's four key metrics. This mapping is from general knowledge, not from the knowledge base:
+
+| DORA key metric | In our year-one set? |
+|---|---|
+| Deployment frequency | No. Suggested below |
+| Lead time for changes | Yes: lead time, with a stage split |
+| Change failure rate | Yes: part of the capacity light |
+| Time to restore service | No. Close to the time-to-fix suggested below |
+
 ## Where they agree
 
 - Faster coding helps only if coding is the bottleneck [coding-share, factory-throughput].
