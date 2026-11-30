@@ -149,19 +149,19 @@
 <body class="viz-root">
 <main>
   <h1>Engineering productivity with AI: what to measure and how to plan headcount on it</h1>
-  <p class="lede">Two headline numbers, two warning lights, sixteen measures underneath. Built from first principles and stress-tested by seven critical reviewers over four rounds. All figures in the examples are assumptions to be replaced by your own measurements.</p>
+  <p class="lede">Start with nine measures and decisions you can reverse. Grow to sixteen as the data allows. Built from first principles, stress-tested by seven specialist reviewers and a CEO. All figures in the examples are assumptions to be replaced by your own measurements.</p>
 
   <div class="tiles">
     <div class="tile"><div class="value">16.7%</div><div class="label">of capacity is freed by a 20% gain. Not 20%.</div></div>
-    <div class="tile"><div class="value">about 10%</div><div class="label">measured gain at which AI capacity costs the same as a hire (example)</div></div>
-    <div class="tile"><div class="value">16</div><div class="label">measures to run: one page for the CEO, four numbers per team</div></div>
+    <div class="tile"><div class="value">about 7%</div><div class="label">measured gain at which AI capacity costs the same as hiring it (example)</div></div>
+    <div class="tile"><div class="value">9, then 16</div><div class="label">measures: nine in year one, sixteen once the data can carry them</div></div>
     <div class="tile"><div class="value">9.4 / 10</div><div class="label">average score from seven reviewers after four rounds (start: 6.9)</div></div>
   </div>
 
   <section class="card">
     <figure id="fig-chain">
-      <h2>"40% faster coding" becomes about 10% you can plan on</h2>
-      <p class="sub">Each step removes part of the headline claim. Illustrative: build, test and debug work is 55% of the week, AI is used on 80% of it, two thirds of the saving survives the bottlenecks, and a quarter of the gain stays with the teams.</p>
+      <h2>"40% faster coding" becomes about 14% more shipped work</h2>
+      <p class="sub">Each step removes part of the headline claim. Illustrative: build, test and debug work is 55% of the week, AI is used on 80% of it, and two thirds of the saving survives the bottlenecks. The budget then uses the low end of the measured range, not the middle.</p>
       <div class="hbars" id="chain"></div>
       <details>
         <summary>Show as table</summary>
@@ -173,30 +173,30 @@
   <section class="card">
     <figure id="fig-system">
       <h2>How the pieces fit</h2>
-      <p class="sub">Team-level data rolls up into one page for the CEO. Each line on that page answers one decision.</p>
+      <p class="sub">Year-one version. Team-level data rolls up into one page for the CEO and the board. Each line on that page answers one decision.</p>
       <div class="flow">
         <div class="col">
           <div class="head">What is measured</div>
-          <div class="box"><b>Team page: 4 numbers</b><span>Lead time, defects that reached users, rework share, team pulse</span></div>
-          <div class="box"><b>Organisation: 12 more lines</b><span>Throughput, change failures, security findings, code health, review, AI use, AI cost, user outcomes</span></div>
-          <div class="box"><b>Rules agreed first</b><span>No individual data, no team rankings, teams keep a quarter of the gain</span></div>
+          <div class="box"><b>Team page: 3 numbers</b><span>Lead time, defects that reached users, team pulse</span></div>
+          <div class="box"><b>Organisation: 6 more in year one</b><span>Throughput, change failures, security findings, AI use, AI cost, outcome coverage. Seven more join in year two.</span></div>
+          <div class="box"><b>Rules agreed first</b><span>No individual data, no team rankings, a fixed share of protected time for every team</span></div>
         </div>
         <div class="arrow" aria-hidden="true">&rarr;</div>
         <div class="col">
           <div class="head">What the CEO sees each quarter</div>
           <div class="box hl"><b>Total change</b><span>Output per engineer versus baseline, all causes</span></div>
-          <div class="box hl"><b>AI share of that change</b><span>With a range and an evidence grade</span></div>
-          <div class="box"><b>Capacity light</b><span>Quality, code health and team health holding?</span></div>
-          <div class="box"><b>Value light</b><span>Are shipped features working for users?</span></div>
-          <div class="box"><b>Bottleneck and AI cost</b><span>Where waiting grew, and cost per unit gained</span></div>
+          <div class="box hl"><b>AI break-even</b><span>"AI must deliver X% to pay for itself; total change is Y%"</span></div>
+          <div class="box"><b>Capacity light</b><span>Change failures, defects and team pulse holding?</span></div>
+          <div class="box"><b>Outcome coverage</b><span>Do features have a success measure set before build?</span></div>
+          <div class="box"><b>Bottleneck and money</b><span>Where waiting grew; R&amp;D cost against revenue; roadmap delivered against committed</span></div>
         </div>
         <div class="arrow" aria-hidden="true">&rarr;</div>
         <div class="col">
           <div class="head">What it decides</div>
           <div class="box"><b>How many people the roadmap needs</b><span>From total change</span></div>
-          <div class="box"><b>Whether AI is worth its cost</b><span>From the AI share and AI cost</span></div>
+          <div class="box"><b>Whether AI is worth its cost</b><span>From the break-even test</span></div>
           <div class="box"><b>Whether a gain may be planned on</b><span>From the capacity light</span></div>
-          <div class="box"><b>What the gain is used for</b><span>From the value light</span></div>
+          <div class="box"><b>What the gain is used for</b><span>From outcome coverage</span></div>
           <div class="box"><b>Where to add capacity</b><span>From the bottleneck</span></div>
         </div>
       </div>
@@ -205,29 +205,29 @@
 
   <section class="card">
     <figure id="fig-breakeven">
-      <h2>AI capacity is cheaper than hiring only above about 10% measured gain</h2>
+      <h2>AI capacity is cheaper than hiring only above about 7% measured gain</h2>
       <p class="sub">Cost of one extra engineer-year of roadmap capacity, by measured gain. Worked example: 100 engineers, 68.5 on change work, 6k all-in AI cost per engineer per year, 120k loaded cost per person, 26k of product and design capacity per unit on both routes.</p>
       <div class="legend"><span style="--k: var(--series-1)">Through AI</span><span style="--k: var(--series-2)">Through a hire</span></div>
-      <div class="scroll"><svg class="chart" id="be" viewBox="0 0 760 340" role="img" aria-label="Line chart: cost per extra unit of capacity through AI falls from 260 thousand at 5 percent gain to 65 thousand at 30 percent gain. A hire costs 146 thousand. The lines cross at about 10 percent."></svg></div>
+      <div class="scroll"><svg class="chart" id="be" viewBox="0 0 760 340" role="img" aria-label="Line chart: cost per extra unit of capacity through AI falls from 245 thousand at 4 percent gain to 55 thousand at 30 percent gain. A hire costs 146 thousand. The lines cross at about 7 percent."></svg></div>
       <details>
         <summary>Show as table</summary>
         <table id="be-table"><thead><tr><th class="num">Measured gain</th><th class="num">Through AI</th><th class="num">Through a hire</th></tr></thead><tbody></tbody></table>
       </details>
-      <p class="note">A hire also arrives 3 to 6 months later and then ramps up. The comparison charges AI cost on all 100 engineers but counts the gain on 68.5, so it is on the cautious side.</p>
+      <p class="note">The sign flips inside a realistic measurement range (low 6%, central 14%). That is why the budget uses the low value and holds the difference as a hiring reserve. A hire also arrives 3 to 6 months later and then ramps up.</p>
     </figure>
   </section>
 
   <section class="card">
     <h2>The same example as a headcount plan</h2>
-    <p class="sub">Roadmap choice: 10% more change work. Without any gain that needs 108.5 engineers. Planning uses the gain after the teams' quarter share.</p>
+    <p class="sub">Roadmap choice: 10% more change work. Without any gain that needs 108.5 engineers. Budget on the low value; hold the 5 positions between low and central as a reserve until the half-year checkpoint.</p>
     <div class="scroll"><table class="wide">
       <thead><tr><th>Scenario</th><th class="num">Measured gain</th><th class="num">Engineers needed</th><th class="num">Hires avoided</th><th class="num">Avoided cost</th><th class="num">AI cost</th><th class="num">Net</th></tr></thead>
       <tbody>
-        <tr><td>Low</td><td class="num">6%</td><td class="num">105.2</td><td class="num">3.3</td><td class="num">0.40m</td><td class="num">0.63m</td><td class="num">−0.23m</td></tr>
-        <tr><td>Central</td><td class="num">14%</td><td class="num">101.2</td><td class="num">7.3</td><td class="num">0.88m</td><td class="num">0.61m</td><td class="num">+0.27m</td></tr>
+        <tr><td>Low</td><td class="num">6%</td><td class="num">104.1</td><td class="num">4.4</td><td class="num">0.52m</td><td class="num">0.62m</td><td class="num">−0.10m</td></tr>
+        <tr><td>Central</td><td class="num">14%</td><td class="num">99.0</td><td class="num">9.5</td><td class="num">1.13m</td><td class="num">0.59m</td><td class="num">+0.54m</td></tr>
       </tbody>
     </table></div>
-    <p class="note">Or hold at 100 engineers: the central case then delivers 75.7 of the 77 roadmap units, against 68.5 with no gain. These are hires avoided against a plan, not cash.</p>
+    <p class="note">Or hold at 100 engineers: that plan silently assumes a gain of about 12%. The central case delivers it (78.1 units against 77 needed); the low case leaves 4.4 units undelivered. These are hires avoided against a plan, not cash.</p>
     <details>
       <summary>How a gain converts to freed capacity</summary>
       <table>
@@ -292,8 +292,7 @@
   var chain = [
     { name: 'Time saved on a task when AI is used', note: 'the headline claim', v: 40, why: 'Applies only to the work AI is used on' },
     { name: 'Potential gain across the whole week', note: 'only part of the week is build work', v: 21, why: '55% of the week x 80% AI use x 40% saved = 18% of time freed' },
-    { name: 'Gain that shows up as shipped work', note: 'the rest waits in review, test and release', v: 14, why: 'Two thirds survives the bottlenecks' },
-    { name: 'Gain you can plan headcount on', note: 'a quarter stays with the teams', v: 10.5, why: 'Team share for debt, learning and slack' }
+    { name: 'Gain that shows up as shipped work', note: 'the rest waits in review, test and release', v: 14, why: 'Two thirds survives the bottlenecks' }
   ];
   var box = document.getElementById('chain');
   var ctb = document.querySelector('#chain-table tbody');
@@ -325,18 +324,18 @@
   (function () {
     var svg = document.getElementById('be');
     var W = 760, H = 340, m = { l: 52, r: 128, t: 18, b: 46 };
-    var x0 = 5, x1 = 30, y0 = 0, y1 = 300;
+    var x0 = 4, x1 = 30, y0 = 0, y1 = 300;
     var X = function (g) { return m.l + (g - x0) / (x1 - x0) * (W - m.l - m.r); };
     var Y = function (v) { return H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b); };
-    var ai = function (g) { return 600 / (68.5 * 0.75 * g / 100) + 120 * 15 / 70; };
+    var ai = function (g) { return 600 / (68.5 * g / 100) + 120 * 15 / 70; };
     var hire = 120 + 120 * 15 / 70;
-    var be = 600 / (68.5 * 0.75 * 120) * 100;
+    var be = 600 / (68.5 * 120) * 100;
 
     [0, 100, 200, 300].forEach(function (v) {
       el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), 'class': v === 0 ? 'axis' : 'grid' }, svg);
       el('text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end' }, svg, v === 0 ? '0' : v + 'k');
     });
-    [5, 10, 15, 20, 25, 30].forEach(function (g) {
+    [5, 10, 15, 20, 25, 30].forEach(function (g) { /* x ticks */
       el('text', { x: X(g), y: H - m.b + 18, 'text-anchor': 'middle' }, svg, g + '%');
     });
     el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle' }, svg, 'Measured gain in output per engineer');
@@ -360,7 +359,7 @@
     el('circle', { cx: X(14), cy: Y(ai(14)), r: 5, 'class': 'd1' }, svg);
     el('text', { x: X(14) - 9, y: Y(ai(14)) + 20, 'text-anchor': 'end', 'class': 'strong' }, svg, 'Central case: ' + Math.round(ai(14)) + 'k');
     el('circle', { cx: X(be), cy: Y(hire), r: 5, 'class': 'ink' }, svg);
-    el('text', { x: X(be) + 8, y: Y(hire) - 10, 'class': 'strong' }, svg, 'Break-even at about 10%');
+    el('text', { x: X(be) + 8, y: Y(hire) - 10, 'class': 'strong' }, svg, 'Break-even at about 7%');
 
     var focus1 = el('circle', { r: 5, 'class': 'd1', visibility: 'hidden' }, svg);
     var hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent', tabindex: 0 }, svg);
@@ -390,7 +389,7 @@
     hit.addEventListener('blur', off);
 
     var tb = document.querySelector('#be-table tbody');
-    [5, 6, 8, 10, 14, 20, 25, 30].forEach(function (g) {
+    [4, 6, 7, 10, 14, 20, 25, 30].forEach(function (g) {
       var tr = document.createElement('tr');
       [g + '%', Math.round(ai(g)) + 'k', Math.round(hire) + 'k'].forEach(function (t) { var td = document.createElement('td'); td.className = 'num'; td.textContent = t; tr.appendChild(td); });
       tb.appendChild(tr);
