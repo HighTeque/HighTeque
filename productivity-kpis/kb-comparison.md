@@ -2,7 +2,7 @@
 
 The framework in [README.md](README.md) was built from first principles, without outside sources. This note compares it with what the knowledge base holds on engineering productivity, the effect of AI and capacity planning.
 
-How it was done: the knowledge-base session answered a read-only request from its own digests on 30 November 2026. Nothing in the knowledge base was changed. Codes in brackets are its digest ids. I did not see the underlying sources, so every knowledge-base figure below is as that session reported it. Most of the measurement material comes from DX, a vendor of a measurement platform, and has no control group.
+How it was done: the knowledge-base session answered two read-only requests from its own digests on 30 November 2026, the second for examples by name. Nothing in the knowledge base was changed. Codes in brackets are its digest ids. I did not see the underlying sources, so every knowledge-base figure below is as that session reported it. Most of the measurement material comes from DX, a vendor of a measurement platform, and has no control group.
 
 The framework itself was not changed by this comparison. Suggested changes are listed at the end.
 
@@ -14,6 +14,7 @@ The framework itself was not changed by this comparison. Suggested changes are l
 - **At that median, AI just pays for itself in our example,** and no more. If AI cost doubles, it does not.
 - **The knowledge base warns against the very thing the brief asked for:** turning a gain into headcount. Our cautious version (hires avoided against a plan, low value, reversible decisions only) is in line with the warning; a headcount cut derived from a gain would not be.
 - **The knowledge base cannot confirm the planning part.** It is thin on headcount planning, on noise at company size and on controlled trials.
+- **Named examples: DX yes, Google without numbers.** Google appears only as metric lists and opinion. Named company figures (16 to 43% more PRs, multiples at Amazon's pilot teams) are higher than the cross-company median, self-reported, and none comes from a company of 100 to 300 engineers.
 
 ## Our example figures against the knowledge base
 
@@ -28,9 +29,9 @@ The framework itself was not changed by this comparison. Suggested changes are l
 | AI cost 6k per engineer per year, all-in | About 1,300 dollars per developer in one quarter of 2026, roughly 5k a year, up twentyfold in a year [S335] | Vendor chart, 500+ organisations | Today's level matches. The rise means our "2x" case is the likely next year, not a stress test |
 | A gain under about 5% cannot be told from noise | No figure. A tenth of companies went down [S336] | Gap | Stays our assumption |
 
-Two further findings the knowledge base holds, both in line with our caution about self-report: a small, disputed study found 16 experienced developers about 19% slower with AI while feeling 20% faster [S154], and a cited randomised trial found lower code comprehension with AI [S074].
+Two further findings the knowledge base holds, both in line with our caution about self-report: METR's small and disputed randomised trial found 16 experienced developers about 19% slower with AI while feeling 20% faster [S154, S311], and a trial by Anthropic found lower code comprehension with AI [S074].
 
-Larger numbers also exist: complexity-weighted throughput up about 75% in four quarters across 500+ organisations, not attributed to AI [S335], and merged PRs per engineer up 43% in a year at another vendor, with no quality measure [S157]. These count activity, not shipped work, which is the difference our framework insists on.
+Larger numbers also exist: complexity-weighted throughput up about 75% in four quarters across 500+ organisations, not attributed to AI [S335], and merged PRs per engineer up 43% in a year at Jellyfish, another vendor, with no quality measure [S157]. These count activity, not shipped work, which is the difference our framework insists on.
 
 ## What the knowledge base's gains do to our worked example
 
@@ -51,15 +52,61 @@ Same example as in the README: 100 engineers, roadmap growing 10%, 120k per pers
 - With AI cost at 12k, break-even moves to about 15%, above both the median and the mean. Net at the median gain is then −0.57m.
 - So on the knowledge base's own numbers, a typical company should not expect AI to pay for itself through headcount. The case for AI rests on what the extra capacity is used for.
 
-## Which named sources are in this comparison
+## Named organisations in the knowledge base
 
-- **DX: yes, it is the main source.** Its figures are totals across its customers (400+ and 500+ companies), not case studies of named companies.
-- **Named frameworks: yes, five.** The knowledge base holds DORA, SPACE, DevEx, DX Core 4 and DX's AI Measurement Framework [measurement-frameworks]. DORA is the research programme run by Google.
-- **Google or any other named company: no.** The knowledge-base answer contained no company case. Studies are cited without names: 16 experienced developers [S154], more than 100,000 developers [S369], a survey of 58,000 developers [S337], and "another vendor" [S157].
+A second read-only request asked the knowledge-base session for examples by name, Google first. Its bottom line:
 
-A follow-up asking the knowledge-base session for named company examples was sent on 30 November 2026. Whatever it returns will be added here.
+- **Google appears only as metric lists and opinion, with no number of its own.**
+- **DORA's findings on AI appear only as cited by DX.** No DORA report is in the knowledge base directly.
+- **No named example is a company of 100 to 300 engineers,** the size this framework is written for.
+- Nearly all of it reaches the knowledge base second-hand, through DX or conference talks. Company figures are single cases, not benchmarks.
 
-How our year-one measures line up with DORA's four key metrics. This mapping is from general knowledge, not from the knowledge base:
+![Gains in PR throughput by source](img/kbnamed.png)
+
+**Google and DORA**
+
+| Source | What the knowledge base holds | Number | How solid |
+|---|---|---|---|
+| Google's engineering productivity team [S346] | Measures speed, ease and quality, with metrics chosen per subject, using logs, belief surveys, diary studies and interviews | None | Company statement in DX interviews |
+| Google's AI metrics [S339] | A list: AI share of code, acceptance rate, weekly users, change throughput, time per change for coding, investigation and review, cycle time, trust, perceived productivity, friction | None | Same route |
+| A Google productivity researcher [S378] | Coding is about 14% of time (a DX figure). The bottlenecks are decisions, prioritisation, design and operations | 14% | Panel opinion |
+| DORA, as cited by DX [S338, S337] | A 25% rise in AI adoption goes with documentation quality +7.5%, code quality +3.4%, review speed +3.1%, approval speed +1.3%, complexity −1.8%. About 90% adoption in 2025 | See left | Survey correlation, population not given |
+
+**Other named organisations**
+
+| Organisation | What was reported | How solid |
+|---|---|---|
+| Microsoft [S354] | Developers sorted their AI gains into faster 45%, further 37%, new work 12% | 331 of 4,000 invited, self-selected, self-report |
+| Booking.com, 3,500+ engineers [S339, S340] | Throughput +16% within months | DX customer story, no method |
+| A file-sharing company, not named in the digest [S339] | AI users merge 20% more PRs a week | No controls |
+| UKG [S372] | Senior engineers' throughput gains 20 to 30% above other roles | Own measurement, no method |
+| Zapier [S154] | 15% more value per engineer, and hiring more | Company-reported via DX |
+| Amazon [S155] | Pilot teams that changed how they work: median 4.5 times. In a 50-team pilot, half gained under 3 times in deployment velocity. Six people in 76 days against an estimate of 30 people and 18 months, which did not transfer to other teams | Self-reported |
+| Uber [S158] | More than 70% of PRs by agents, twice the lines per engineer | Self-reported, no outcome measure |
+| Atlassian's AI index, on DX data from 500+ organisations [S349] | AI share of merged code rose from 49% to 70%. Survival of AI-written lines went 80%, 59%, 68%. First review waits three times longer at high AI use | Vendor data |
+| Jellyfish, an engineering-metrics vendor [S157] | Merged PRs per engineer +43% in a year. The same developer in heavy-use weeks against their own light weeks: +27% | Vendor data, population not stated |
+| Mozilla [S127] | More security fixes shipped in one month than in the 15 before | Single case |
+| Metric lists without figures | LinkedIn, Spotify, Stripe, Uber, Microsoft [S346]; GitHub, Dropbox, Monzo [S339] | — |
+
+**What the named examples say about three points of the framework**
+
+| Framework point | Supports | Contradicts | My reading |
+|---|---|---|---|
+| Faster coding turns into much less shipped output | Commits up to +180%, releases +20 to 30% [S369]. 741% more code, 30% more shipped [S142]. Amazon: coding shrank, deciding and approving now dominate [S155]. Atlassian's index: review waits three times longer [S349]. The Google researcher [S378] | Jellyfish +43% merged PRs [S157]. Amazon's 4.5 times [S155]. Mozilla's security fixes [S127] | Holds. The contradicting figures count activity (PRs, fixes) and are vendor or self-reported. Amazon shows the ceiling is far above our example for teams that change how they work, and that it did not transfer |
+| A company of 100 to 300 engineers cannot isolate an AI-only number | No control group is left above 90% adoption [S337, S370]. DX advises against isolating the tool [S369]. One company's top performers were already its top AI users [S378]. The individual explains about three quarters of the variation in throughput [S156] | Jellyfish's same-developer comparison, +27% [S157]. Booking.com and the file-sharing company publish AI numbers, without method [S339] | Holds. The same-developer design is the strongest idea among the counter-examples, and close to our "each team against its own past". It is still skewed: people use AI more in weeks whose work suits it |
+| Gains should not be converted into headcount | DX rejects converting time into FTE [S369]. Saved hours do not reach roadmap work [S335]. Zapier hires more [S154]. Anthropic sizes teams by operating a system [S270] | DX's earlier "10% of 500 is about 50 engineers" [S336]. Some companies fund AI from headcount budgets [S339]. Amazon's six-person team [S155]. The Google researcher: the same work with fewer people, though demand rises [S378] | Mixed, and this matters. Companies do fund AI from headcount budgets, so a CEO needs the arithmetic. The evidence says to do it cautiously, which is where the framework ends up |
+
+**Who is behind the studies cited without a name**
+
+| Study | Behind it |
+|---|---|
+| 16 experienced developers, 19% slower [S154] | METR. Randomised trial, July 2025, 246 real issues [S311] |
+| 100,000+ developers, commits against releases [S369] | An NBER paper; authors not named in the knowledge base. A study of 100,000+ GitHub developers by three economists [S142] may be the same one. The Stanford study of 100,000 developers [S003, S007] is a different one |
+| 58,000-developer survey [S337] | DX's own customers: 58,330 developers at 352 companies, July to October 2025 |
+| Trial on code comprehension [S074] | Anthropic, cited in an essay; task and sample not given |
+| "Another vendor" [S157] | Jellyfish |
+
+**How our year-one measures line up with DORA's four key metrics.** This mapping is from general knowledge, not from the knowledge base.
 
 | DORA key metric | In our year-one set? |
 |---|---|
@@ -130,3 +177,4 @@ So it can test our measures and our example figures, and it did. It cannot confi
 6. Add one pulse item on understanding the code one changes.
 7. Use about 450 lines an hour as the threshold for the fast-approval share.
 8. Use standard names where our measures match standard ones.
+9. Add a second "indication" for the AI share: each team's heavy-use periods against its own light-use periods. It follows the same-developer design in the knowledge base, kept at team level to respect the charter.

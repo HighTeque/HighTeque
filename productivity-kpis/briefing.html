@@ -140,6 +140,18 @@
   .dv .track:hover .bar, .dv .track:focus-visible .bar { filter: brightness(1.12); }
   .dv .val { position: absolute; top: 0; line-height: 20px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 
+  /* bars with a reference band */
+  .hb2 { display: grid; grid-template-columns: minmax(150px, 250px) 1fr; column-gap: 14px; row-gap: 0; align-items: stretch; }
+  .hb2 .name { font-size: 13.5px; padding: 7px 0; }
+  .hb2 .name small { display: block; color: var(--text-secondary); font-size: 12px; }
+  .hb2 .track { position: relative; border-left: 1px solid var(--axis); display: flex; align-items: center; outline: none; }
+  .hb2 .refband { position: absolute; top: 0; bottom: 0; background: var(--wash); }
+  .hb2 .bar { position: relative; height: 20px; background: var(--series-1); border-radius: 0 4px 4px 0; }
+  .hb2 .track:hover .bar, .hb2 .track:focus-visible .bar { filter: brightness(1.12); }
+  .hb2 .val { position: relative; margin-left: 8px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  .keys .kwash { width: 18px; height: 12px; background: var(--wash); border: 1px solid var(--border); }
+  @media (max-width: 560px) { .hb2 { grid-template-columns: 1fr; } .hb2 .name { padding-bottom: 2px; } .hb2 .track { min-height: 28px; margin-bottom: 8px; } }
+
   /* tooltip */
   #tip {
     position: fixed; z-index: 10; pointer-events: none; display: none;
@@ -342,6 +354,20 @@
         <table id="kbn-table"><thead><tr><th>Gain</th><th>Where the figure comes from</th><th class="num">Engineers needed</th><th class="num">Hires avoided</th><th class="num">Net per year</th></tr></thead><tbody></tbody></table>
       </details>
       <p class="note">If AI cost doubles, break-even moves from about 7% to about 15%, above both the median and the mean in the knowledge base. Its trend data shows AI cost per developer rising steeply. Source: knowledge-base digests as reported by the knowledge-base session, 30 November 2026.</p>
+    </figure>
+  </section>
+
+  <section class="card">
+    <figure id="fig-kbnamed">
+      <h2>Named cases report higher gains than the cross-company median</h2>
+      <p class="sub">Gain in PR throughput reported alongside AI use, as held in the knowledge base. Single cases are self-selected: companies publish what went well. PR counts are activity, not shipped work.</p>
+      <div class="keys"><span><i class="kwash"></i>Range used in the framework's example: 6 to 14%</span></div>
+      <div class="hb2" id="kbx"></div>
+      <details>
+        <summary>Show as table</summary>
+        <table id="kbx-table"><thead><tr><th>Source</th><th class="num">Gain</th><th>What it is</th></tr></thead><tbody></tbody></table>
+      </details>
+      <p class="note">Not on this chart because they measure something else: Amazon pilot teams (median 4.5 times, self-reported), Uber (twice the lines per engineer), Zapier (15% more value per engineer). Google appears in the knowledge base without a number of its own.</p>
     </figure>
   </section>
 
@@ -595,6 +621,44 @@
       box.appendChild(n); box.appendChild(tr);
       var row = document.createElement('tr');
       [d[0] + '%', d[1], r.eng.toFixed(1), r.avoided.toFixed(1), fmt(r.net)].forEach(function (t, i) { var td = document.createElement('td'); if (i >= 2) td.className = 'num'; td.textContent = t; row.appendChild(td); });
+      tb.appendChild(row);
+    });
+  })();
+
+  /* ---------- Knowledge base: named cases ---------- */
+  (function () {
+    var MAX = 50, LO = 6, HI = 14;
+    var rows = [
+      [7.8, 'DX customers, median', '400+ companies, no control group'],
+      [13, 'DX customers, mean', '400+ companies, no control group'],
+      [16, 'Booking.com', 'customer story, method not given'],
+      [20, 'A file-sharing company', 'AI users against others, no controls'],
+      [27, 'Jellyfish, same developer', 'heavy-use weeks against own light weeks'],
+      [43, 'Jellyfish, all customers', 'merged PRs per engineer over a year']
+    ];
+    var box = document.getElementById('kbx');
+    var tb = document.querySelector('#kbx-table tbody');
+    rows.forEach(function (d) {
+      var n = document.createElement('div'); n.className = 'name';
+      n.appendChild(document.createTextNode(d[1]));
+      var sm = document.createElement('small'); sm.textContent = d[2]; n.appendChild(sm);
+      var tr = document.createElement('div'); tr.className = 'track'; tr.tabIndex = 0;
+      tr.setAttribute('role', 'img'); tr.setAttribute('aria-label', d[1] + ': ' + d[0] + '%. ' + d[2]);
+      var band = document.createElement('div'); band.className = 'refband';
+      band.style.left = (LO / MAX * 86) + '%'; band.style.width = ((HI - LO) / MAX * 86) + '%'; tr.appendChild(band);
+      var bar = document.createElement('div'); bar.className = 'bar'; bar.style.width = (d[0] / MAX * 86) + '%'; tr.appendChild(bar);
+      var val = document.createElement('span'); val.className = 'val'; val.textContent = d[0] + '%'; tr.appendChild(val);
+      function show(ev) {
+        var b = tr.getBoundingClientRect();
+        var x = ev && ev.clientX != null ? ev.clientX : b.left + b.width / 3;
+        var y = ev && ev.clientY != null ? ev.clientY : b.top;
+        showTip(d[1], [{ value: d[0] + '%', label: d[2] }, { value: LO + ' to ' + HI + '%', label: "range in the framework's example" }], x, y);
+      }
+      tr.addEventListener('pointermove', show); tr.addEventListener('pointerleave', hideTip);
+      tr.addEventListener('focus', function () { show(null); }); tr.addEventListener('blur', hideTip);
+      box.appendChild(n); box.appendChild(tr);
+      var row = document.createElement('tr');
+      [d[1], d[0] + '%', d[2]].forEach(function (t, i) { var td = document.createElement('td'); if (i === 1) td.className = 'num'; td.textContent = t; row.appendChild(td); });
       tb.appendChild(row);
     });
   })();
